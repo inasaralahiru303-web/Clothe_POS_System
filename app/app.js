@@ -1,7 +1,7 @@
 
 // PRODUCT DETAILS
 
-let products = [
+const products = [
     {id:1, name:"Oversized T-Shirt", category:"Shirts", price:2490, stock:10, image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400"},
     {id:2, name:"Linen Shirt", category:"Shirts", price:3890, stock:12, image:"https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=400"},
     {id:3, name:"Denim Jeans", category:"Trousers", price:5490, stock:8, image:"https://images.unsplash.com/photo-1542272604-787c3835535d?w=400"},
@@ -10,7 +10,7 @@ let products = [
     {id:6, name:"Tote Bag", category:"Accessories", price:2190, stock:15, image:"https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=400"}
 ];
 
-let cart = [];
+const cart = [];
 let customers = JSON.parse(localStorage.getItem("customers")) || [];
 let orders = JSON.parse(localStorage.getItem("orders")) || [];
 let selectedCategory = "All";
@@ -31,8 +31,7 @@ function displayProducts() {
     let search = document.getElementById("searchInput").value.toLowerCase();
 
     let result = products.filter(p =>
-        (selectedCategory === "All" || p.category === selectedCategory) &&
-        p.name.toLowerCase().includes(search)
+        (selectedCategory === "All" || p.category === selectedCategory) && p.name.toLowerCase().includes(search)
     );
 
     document.getElementById("productGrid").innerHTML = result.map(p => `
@@ -277,7 +276,7 @@ document.getElementById("itemForm").onsubmit = function(e) {
 
 
 // DELETE PRODUCT
-
+ 
 function deleteProduct(id) {
 
     if (confirm("Delete this product?")) {
@@ -289,6 +288,5 @@ function deleteProduct(id) {
     }
 
 }
-
 
 
