@@ -1,7 +1,7 @@
 
 // PRODUCT DETAILS
 
-const products = [
+let products = [
     {id:1, name:"Oversized T-Shirt", category:"Shirts", price:2490, stock:10, image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400"},
     {id:2, name:"Linen Shirt", category:"Shirts", price:3890, stock:12, image:"https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=400"},
     {id:3, name:"Denim Jeans", category:"Trousers", price:5490, stock:8, image:"https://images.unsplash.com/photo-1542272604-787c3835535d?w=400"},
@@ -10,7 +10,7 @@ const products = [
     {id:6, name:"Tote Bag", category:"Accessories", price:2190, stock:15, image:"https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=400"}
 ];
 
-const cart = [];
+let cart = [];
 let customers = JSON.parse(localStorage.getItem("customers")) || [];
 let orders = JSON.parse(localStorage.getItem("orders")) || [];
 let selectedCategory = "All";
@@ -24,6 +24,7 @@ function saveData() {
     localStorage.setItem("orders", JSON.stringify(orders));
 }
 
+
 // DISPLAY PRODUCTS
 
 function displayProducts() {
@@ -31,7 +32,8 @@ function displayProducts() {
     let search = document.getElementById("searchInput").value.toLowerCase();
 
     let result = products.filter(p =>
-        (selectedCategory === "All" || p.category === selectedCategory) && p.name.toLowerCase().includes(search)
+        (selectedCategory === "All" || p.category === selectedCategory) &&
+        p.name.toLowerCase().includes(search)
     );
 
     document.getElementById("productGrid").innerHTML = result.map(p => `
@@ -56,6 +58,7 @@ function displayProducts() {
     `).join("");
 
 }
+
 
 // SEARCH PRODUCTS
 
@@ -84,6 +87,7 @@ function addToCart(id) {
     let item = cart.find(p => p.id === id);
 
     if (!product || product.stock <= 0) return;
+
     if (item) {
         if (item.qty >= product.stock) return alert("Stock limit reached!");
         item.qty++;
@@ -160,6 +164,7 @@ document.getElementById("clearCart").onclick = function() {
 // DISCOUNT
 
 document.getElementById("discountInput").oninput = displayCart;
+
 
 // PRODUCT CRUD
 
@@ -276,7 +281,7 @@ document.getElementById("itemForm").onsubmit = function(e) {
 
 
 // DELETE PRODUCT
- 
+
 function deleteProduct(id) {
 
     if (confirm("Delete this product?")) {
@@ -285,6 +290,76 @@ function deleteProduct(id) {
         displayProducts();
         displayProductTable();
         displayCart();
+    }
+
+}
+
+
+// CUSTOMER CRUD
+
+document.getElementById("addCustomerBtn").onclick = function() {
+
+    editId = null;
+    document.getElementById("itemForm").reset();
+
+    document.getElementById("dialogTitle").innerText = "Add Customer";
+    document.getElementById("productFields").hidden = true;
+    document.getElementById("customerFields").hidden = false;
+
+    document.getElementById("itemDialog").showModal();
+
+};
+
+
+function displayCustomers() {
+
+    document.getElementById("customersTable").innerHTML = customers.map(c => `
+        <tr>
+            <td>${c.name}</td>
+            <td>${c.phone}</td>
+            <td>${c.email}</td>
+            <td>
+                <button onclick="editCustomer(${c.id})">Edit</button>
+                <button onclick="deleteCustomer(${c.id})">Delete</button>
+            </td>
+        </tr>
+    `).join("");
+
+    document.getElementById("customerSelect").innerHTML =
+        '<option value="">Walk-in customer</option>' +
+        customers.map(c => `<option value="${c.id}">${c.name}</option>`).join("");
+
+}
+
+
+function editCustomer(id) {
+
+    let c = customers.find(c => c.id === id);
+    if (!c) return;
+
+    editId = id;
+
+    let form = document.getElementById("itemForm");
+
+    form.elements.customerName.value = c.name;
+    form.elements.phone.value = c.phone;
+    form.elements.email.value = c.email;
+
+    document.getElementById("dialogTitle").innerText = "Edit Customer";
+    document.getElementById("productFields").hidden = true;
+    document.getElementById("customerFields").hidden = false;
+
+    document.getElementById("itemDialog").showModal();
+
+}
+
+
+function deleteCustomer(id) {
+
+    if (confirm("Delete this customer?")) {
+        customers = customers.filter(c => c.id !== id);
+        saveData();
+        displayCustomers();
     }
 
 }
