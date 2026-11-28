@@ -1,7 +1,7 @@
 
 // PRODUCT DETAILS
 
-let products = [
+const products = [
     {id:1, name:"Oversized T-Shirt", category:"Shirts", price:2490, stock:10, image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400"},
     {id:2, name:"Linen Shirt", category:"Shirts", price:3890, stock:12, image:"https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=400"},
     {id:3, name:"Denim Jeans", category:"Trousers", price:5490, stock:8, image:"https://images.unsplash.com/photo-1542272604-787c3835535d?w=400"},
@@ -365,3 +365,105 @@ function deleteCustomer(id) {
 }
 
 
+// CHECKOUT
+
+document.getElementById("checkoutBtn").onclick = function() {
+
+    if (cart.length === 0) return alert("Cart is empty!");
+
+    let subtotal = cart.reduce((sum, p) => sum + p.price * p.qty, 0);
+
+    let discount = Math.min(100, Math.max(0,
+        Number(document.getElementById("discountInput").value) || 0
+    ));
+
+    let total = subtotal - (subtotal * discount / 100);
+
+    let customer = document.getElementById("customerSelect");
+    let customerName = customer.options[customer.selectedIndex].text;
+
+    let order = {
+        id: Date.now(),
+        date: new Date().toLocaleString(),
+        customer: customerName,
+        items: [...cart],
+        total: total
+    };
+
+    cart.forEach(item => {
+        let p = products.find(p => p.id === item.id);
+        p.stock -= item.qty;
+    });
+
+    orders.push(order);
+    saveData();
+
+    alert("Sale completed successfully!");
+
+    cart = [];
+    document.getElementById("discountInput").value = 0;
+
+    displayCart();
+    displayProducts();
+    displayProductTable();
+    displayOrders();
+
+    showReceipt(order.id);
+
+};
+
+
+// ORDER HISTORY
+
+function displayOrders() {
+
+    document.getElementById("ordersTable").innerHTML = orders.map(o => `
+        <tr>
+            <td>${o.id}</td>
+            <td>${o.date}</td>
+            <td>${o.customer}</td>
+            <td>${o.items.length}</td>
+            <td>Rs. ${o.total.toFixed(2)}</td>
+            <td>
+                <button onclick="showReceipt(${o.id})">Receipt</button>
+            </td>
+        </tr>
+    `).join("");
+
+}
+
+
+// RECEIPT
+
+function showReceipt(id) {
+
+    let order = orders.find(o => o.id === id);
+    if (!order) return;
+
+    document.getElementById("receiptContent").innerHTML = `
+        <h2>FASHIONRACK</h2>
+        <p>Trending Fashion Store</p>
+        <hr>
+        <p>Order ID: ${order.id}</p>
+        <p>Date: ${order.date}</p>
+        <p>Customer: ${order.customer}</p>
+        <hr>
+        ${order.items.map(p => `
+            <p>${p.name} x ${p.qty} - Rs. ${p.price * p.qty}</p>
+        `).join("")}
+        <hr>
+        <h3>Total: Rs. ${order.total.toFixed(2)}</h3>
+        <p>Thank you for shopping!</p>
+    `;
+
+    document.getElementById("receiptDialog").showModal();
+
+}
+
+// INITIAL DISPLAY
+
+displayProducts();
+displayCart();
+displayProductTable();
+displayCustomers();
+displayOrders();
