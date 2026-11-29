@@ -441,6 +441,19 @@ function showReceipt(id) {
     `;
     document.getElementById("receiptDialog").showModal();
 }
+// CLOSE AND PRINT RECEIPT
+document.getElementById("closeReceipt").onclick = function() {
+    document.getElementById("receiptDialog").close();
+};
+
+document.getElementById("printReceipt").onclick = function() {
+    window.print();
+};
+
+
+document.getElementById("cancelDialog").onclick = function() {
+    document.getElementById("itemDialog").close();
+};
 
 displayProducts();
 displayCart();

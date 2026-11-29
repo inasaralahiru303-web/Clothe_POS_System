@@ -103,7 +103,6 @@ nav {
 }
 
 
-/* BANNER */
 
 .welcome-banner {
     background: #292c26;
@@ -140,7 +139,6 @@ nav {
 }
 
 
-/* POS LAYOUT */
 
 .pos-layout {
     display: grid;
@@ -157,13 +155,10 @@ nav {
 #searchInput {
     width: 100%;
     padding: 13px;
-    border: 1px solid var(--line);
+    border: 1px solid var(line);
     border-radius: 7px;
     margin: 15px 0;
 }
-
-
-/* CATEGORY FILTER */
 
 .filters {
     display: flex;
@@ -173,7 +168,7 @@ nav {
 }
 
 .filter {
-    border: 1px solid var(--line);
+    border: 1px solid var(line);
     background: white;
     border-radius: 20px;
     padding: 8px 14px;
@@ -212,7 +207,7 @@ nav {
     background: white;
     border-radius: 9px;
     overflow: hidden;
-    border: 1px solid var(--line);
+    border: 1px solid var(line);
     transition: 0.2s;
 }
 
@@ -230,7 +225,7 @@ nav {
 }
 
 .product-info small {
-    color: var(--muted);
+    color: var(muted);
 }
 
 .product-info h3 {
@@ -245,7 +240,7 @@ nav {
 
 .add-btn {
     background: #20221f;
-    color: var(--lime);
+    color: var(lime);
     border: none;
     border-radius: 50%;
     width: 30px;
@@ -253,6 +248,7 @@ nav {
     cursor: pointer;
     font-size: 18px;
 }
+
 
 
 
