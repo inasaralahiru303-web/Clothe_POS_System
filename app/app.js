@@ -281,7 +281,6 @@ document.getElementById("itemForm").onsubmit = function(e) {
 
 
 // DELETE PRODUCT
-
 function deleteProduct(id) {
 
     if (confirm("Delete this product?")) {
@@ -296,7 +295,6 @@ function deleteProduct(id) {
 
 
 // CUSTOMER CRUD
-
 document.getElementById("addCustomerBtn").onclick = function() {
 
     editId = null;
@@ -312,9 +310,8 @@ document.getElementById("addCustomerBtn").onclick = function() {
 
 
 function displayCustomers() {
-
     document.getElementById("customersTable").innerHTML = customers.map(c => `
-        <tr>
+            <tr>
             <td>${c.name}</td>
             <td>${c.phone}</td>
             <td>${c.email}</td>
@@ -328,8 +325,7 @@ function displayCustomers() {
     document.getElementById("customerSelect").innerHTML =
         '<option value="">Walk-in customer</option>' +
         customers.map(c => `<option value="${c.id}">${c.name}</option>`).join("");
-
-}
+    }
 
 
 function editCustomer(id) {
@@ -353,9 +349,7 @@ function editCustomer(id) {
 
 }
 
-
 function deleteCustomer(id) {
-
     if (confirm("Delete this customer?")) {
         customers = customers.filter(c => c.id !== id);
         saveData();
@@ -366,19 +360,16 @@ function deleteCustomer(id) {
 
 
 // CHECKOUT
-
 document.getElementById("checkoutBtn").onclick = function() {
 
     if (cart.length === 0) return alert("Cart is empty!");
 
     let subtotal = cart.reduce((sum, p) => sum + p.price * p.qty, 0);
-
     let discount = Math.min(100, Math.max(0,
         Number(document.getElementById("discountInput").value) || 0
     ));
 
     let total = subtotal - (subtotal * discount / 100);
-
     let customer = document.getElementById("customerSelect");
     let customerName = customer.options[customer.selectedIndex].text;
 
@@ -389,7 +380,6 @@ document.getElementById("checkoutBtn").onclick = function() {
         items: [...cart],
         total: total
     };
-
     cart.forEach(item => {
         let p = products.find(p => p.id === item.id);
         p.stock -= item.qty;
@@ -412,11 +402,8 @@ document.getElementById("checkoutBtn").onclick = function() {
 
 };
 
-
 // ORDER HISTORY
-
 function displayOrders() {
-
     document.getElementById("ordersTable").innerHTML = orders.map(o => `
         <tr>
             <td>${o.id}</td>
@@ -429,12 +416,9 @@ function displayOrders() {
             </td>
         </tr>
     `).join("");
-
 }
 
-
 // RECEIPT
-
 function showReceipt(id) {
 
     let order = orders.find(o => o.id === id);
@@ -455,12 +439,8 @@ function showReceipt(id) {
         <h3>Total: Rs. ${order.total.toFixed(2)}</h3>
         <p>Thank you for shopping!</p>
     `;
-
     document.getElementById("receiptDialog").showModal();
-
 }
-
-// INITIAL DISPLAY
 
 displayProducts();
 displayCart();
